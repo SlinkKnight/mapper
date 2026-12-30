@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}/SDL/mapper",
+    "env": {
+      "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "Build & Run",
+      "type": "shell",
+      "command": "cmake -S . -B build -G Ninja; if ($?) { cmake --build build }; if ($?) { .\\build\\mapper.exe }",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

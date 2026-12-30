@@ -1,0 +1,3 @@
+C:/Users/Vicenzo/Desktop/coding/SDL/mapper/build/CMakeFiles/mapper.dir
+C:/Users/Vicenzo/Desktop/coding/SDL/mapper/build/CMakeFiles/edit_cache.dir
+C:/Users/Vicenzo/Desktop/coding/SDL/mapper/build/CMakeFiles/rebuild_cache.dir
