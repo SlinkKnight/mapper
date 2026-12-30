@@ -17,9 +17,18 @@ set(IMGUI_SOURCES
     ${IMGUI_DIR}/backends/imgui_impl_sdlrenderer3.cpp
 )
 
-add_executable(mapper
+set(APP_SOURCES
     src/main.cpp
-    src/helpers.cpp
+    src/app.cpp
+    src/geometry.cpp
+    src/input.cpp
+    src/renderer.cpp
+    src/ui.cpp
+    src/file_dialog.cpp
+)
+
+add_executable(mapper
+    ${APP_SOURCES}
     ${IMGUI_SOURCES}
 )
 
