@@ -2,4 +2,4 @@
 
 #include <SDL3/SDL.h>
 
-void FileDialog_OpenImage(SDL_Window* window);
+void OpenImageDialog(SDL_Window *window);

@@ -6,6 +6,7 @@ static const SDL_DialogFileFilter filters[] = {
     { "All images",  "png;jpg;jpeg;bmp" }
 };
 
+
 static void SDLCALL callback(void* userdata, const char* const* filelist, int filter) {
     (void)userdata;
     (void)filter;
@@ -22,6 +23,6 @@ static void SDLCALL callback(void* userdata, const char* const* filelist, int fi
     SDL_Log("Arquivo escolhido: %s", filelist[0]);
 }
 
-void FileDialog_OpenImage(SDL_Window* window) {
+void OpenImageDialog(SDL_Window *window) {
     SDL_ShowOpenFileDialog(callback, nullptr, window, filters, 3, nullptr, true);
 }

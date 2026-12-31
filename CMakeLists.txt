@@ -19,12 +19,11 @@ set(IMGUI_SOURCES
 
 set(APP_SOURCES
     src/main.cpp
-    src/app.cpp
     src/geometry.cpp
-    src/input.cpp
-    src/renderer.cpp
+    src/render.cpp
     src/ui.cpp
     src/file_dialog.cpp
+    src/sdl_utils.cpp
 )
 
 add_executable(mapper
