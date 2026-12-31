@@ -2,10 +2,47 @@
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
 #include <iostream>
-#include "input.h"
+#include "imgui.h"
+#include "imgui_impl_sdl3.h"
+#include "geometry.h"
 #include "render.h"
 #include "sdl_utils.h"
 #include "ui.h"
+
+static bool ShouldQuit(const SDL_Event &e) {
+    return e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && e.key.key == SDLK_ESCAPE);
+}
+
+static void HandleMouseDown(const SDL_Event &e, SDL_Vertex *vertices, int &verticeApontada, bool &is_draggingvertice, bool &is_draggingpolygon) {
+    float mouseX = e.button.x;
+    float mouseY = e.button.y;
+
+    verticeApontada = PointNearVertice(mouseX, mouseY, vertices, 4);
+
+    if (verticeApontada >= 0) {
+        is_draggingvertice = true;
+    } else if (PointInVertexPolygon(mouseX, mouseY, vertices, 4)) {
+        is_draggingpolygon = true;
+    }
+}
+
+static void HandleMouseUp(bool &is_draggingvertice, bool &is_draggingpolygon, int &verticeApontada) {
+    is_draggingvertice = false;
+    is_draggingpolygon = false;
+    verticeApontada = -1;
+}
+
+static void HandleMouseMotion(const SDL_Event &e, SDL_Vertex *vertices, int verticeApontada, bool is_draggingvertice, bool is_draggingpolygon) {
+    if (is_draggingvertice && verticeApontada >= 0) {
+        vertices[verticeApontada].position.x = e.motion.x;
+        vertices[verticeApontada].position.y = e.motion.y;
+    } else if (is_draggingpolygon) {
+        for (int i = 0; i < 4; i++) {
+            vertices[i].position.x += e.motion.xrel;
+            vertices[i].position.y += e.motion.yrel;
+        }
+    }
+}
 
 int main(int argc, char* argv[]) {
 
@@ -51,12 +88,24 @@ int main(int argc, char* argv[]) {
 
     SDL_Event e;
 
-    float mouseX, mouseY;
-
-
     while (running) {
 
-        PollInputs(e, running, is_draggingvertice, is_draggingpolygon, verticeApontada, vertices, mouseX, mouseY);
+        while (SDL_PollEvent(&e)) {
+            ImGui_ImplSDL3_ProcessEvent(&e);
+            if (ShouldQuit(e)) running = false;
+
+            if (ImGui::GetIO().WantCaptureMouse) continue;
+
+            if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT) {
+                HandleMouseDown(e, vertices, verticeApontada, is_draggingvertice, is_draggingpolygon);
+            }
+            else if (e.type == SDL_EVENT_MOUSE_BUTTON_UP && e.button.button == SDL_BUTTON_LEFT) {
+                HandleMouseUp(is_draggingvertice, is_draggingpolygon, verticeApontada);
+            }
+            else if (e.type == SDL_EVENT_MOUSE_MOTION) {
+                HandleMouseMotion(e, vertices, verticeApontada, is_draggingvertice, is_draggingpolygon);
+            }
+        }
 
         SDL_SetRenderDrawColor(renderer, 30, 120, 200, 255);
         BeginImGuiFrame();

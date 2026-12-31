@@ -20,7 +20,6 @@ set(IMGUI_SOURCES
 set(APP_SOURCES
     src/main.cpp
     src/geometry.cpp
-    src/input.cpp
     src/render.cpp
     src/ui.cpp
     src/file_dialog.cpp
